@@ -61,18 +61,30 @@ export function saveStoredProgress(progress: AllLkpdProgress): void {
   }
 }
 
+export function getAutoFormattedDate(date: Date = new Date()): string {
+  try {
+    return date.toLocaleDateString('id-ID', {
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+  } catch {
+    return date.toISOString().slice(0, 10);
+  }
+}
+
 export function loadStudentIdentity(): StudentIdentity {
-  const today = new Date().toISOString().slice(0, 10);
+  const autoDate = getAutoFormattedDate();
   const fallback: StudentIdentity = {
     nama: '',
     kelas: '',
     absen: '',
-    tanggal: today,
+    tanggal: autoDate,
   };
   try {
     const raw = localStorage.getItem(STORAGE_IDENTITY_KEY);
     if (!raw) return fallback;
-    return { ...fallback, ...JSON.parse(raw) };
+    return { ...fallback, ...JSON.parse(raw), tanggal: autoDate };
   } catch {
     return fallback;
   }

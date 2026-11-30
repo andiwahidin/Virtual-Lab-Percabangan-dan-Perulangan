@@ -1,4 +1,4 @@
-import { Check, Copy, ArrowRight } from 'lucide-react';
+import { ArrowRight, Check, Copy } from 'lucide-react';
 import { useState } from 'react';
 import { Language } from '../types/lab';
 
@@ -87,13 +87,12 @@ function renderHighlightedLine(line: string, lang: Language) {
     (lang === 'python' && trimmed.startsWith('#')) ||
     (lang !== 'python' && trimmed.startsWith('//'))
   ) {
-    return <span className="text-slate-400 italic">{line}</span>;
+    return <span className="text-sky-300/55 italic">{line}</span>;
   }
   if (lang !== 'python' && trimmed.startsWith('#include')) {
-    return <span className="text-teal-700 font-medium">{line}</span>;
+    return <span className="text-cyan-300 font-medium">{line}</span>;
   }
 
-  // Split preserving strings, comments, identifiers, numbers, and symbols
   const tokenRegex =
     /(f?"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\/\/.*$|#.*$|\b[a-zA-Z_]\w*\b|\b\d+(?:\.\d+)?\b)/g;
   const parts: Array<{ text: string; start: number }> = [];
@@ -119,28 +118,28 @@ function renderHighlightedLine(line: string, lang: Language) {
       (lang === 'python' && t.startsWith('#'))
     ) {
       return (
-        <span key={idx} className="text-slate-400 italic">
+        <span key={idx} className="text-sky-300/55 italic">
           {t}
         </span>
       );
     }
     if (/^f?["']/.test(t)) {
       return (
-        <span key={idx} className="text-emerald-700">
+        <span key={idx} className="text-emerald-300">
           {t}
         </span>
       );
     }
     if (/^\d/.test(t)) {
       return (
-        <span key={idx} className="text-amber-700 font-medium">
+        <span key={idx} className="text-yellow-300 font-medium">
           {t}
         </span>
       );
     }
     if (kw.has(t)) {
       return (
-        <span key={idx} className="text-sky-700 font-semibold">
+        <span key={idx} className="text-sky-300 font-semibold">
           {t}
         </span>
       );
@@ -165,13 +164,17 @@ export function CodeViewer({
   };
 
   const langLabel =
-    language === 'c' ? 'C (ISO C99)' : language === 'cpp' ? 'C++ (ISO C++17)' : 'Python 3.10+';
+    language === 'c'
+      ? 'C (ISO C99)'
+      : language === 'cpp'
+      ? 'C++ (ISO C++17)'
+      : 'Python 3.10+';
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl overflow-hidden flex flex-col">
-      <div className="px-4 py-2.5 border-b border-slate-200 bg-slate-50/70 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2 text-xs text-slate-600 min-w-0">
-          <span className="font-semibold text-slate-800 truncate">
+    <div className="bg-[#051626] border border-sky-400/30 rounded-xl overflow-hidden flex flex-col">
+      <div className="px-4 py-2.5 border-b border-sky-400/20 bg-[#08223a] flex items-center justify-between gap-3">
+        <div className="flex items-center gap-2 text-xs text-sky-200/80 min-w-0">
+          <span className="font-semibold text-white truncate">
             {title ?? 'Kode Sumber'}
           </span>
           <span aria-hidden="true">·</span>
@@ -179,7 +182,7 @@ export function CodeViewer({
           {activeLine > 0 && (
             <>
               <span aria-hidden="true">·</span>
-              <span className="font-mono tabular-nums text-sky-700 font-medium whitespace-nowrap">
+              <span className="font-mono tabular-nums text-yellow-400 font-semibold whitespace-nowrap">
                 Baris {activeLine}
               </span>
             </>
@@ -188,11 +191,11 @@ export function CodeViewer({
         <button
           type="button"
           onClick={handleCopy}
-          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-200/60 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium text-sky-200 hover:text-white hover:bg-white/10 rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           {copied ? (
             <>
-              <Check className="w-3.5 h-3.5 text-emerald-600" aria-hidden="true" />
+              <Check className="w-3.5 h-3.5 text-emerald-400" aria-hidden="true" />
               <span>Tersalin</span>
             </>
           ) : (
@@ -212,17 +215,25 @@ export function CodeViewer({
             <div
               key={lineNum}
               className={`px-3 flex items-start gap-3 transition-colors duration-150 ${
-                isActive ? 'bg-sky-50/95 text-slate-950' : 'text-slate-800 hover:bg-slate-50/60'
+                isActive
+                  ? 'bg-yellow-400/18 text-white'
+                  : 'text-slate-100/90 hover:bg-white/[0.03]'
               }`}
             >
               <span className="w-9 shrink-0 flex items-center justify-end gap-1 select-none text-xs tabular-nums pt-0.5">
                 {isActive && (
                   <ArrowRight
-                    className="w-3.5 h-3.5 text-sky-600 shrink-0"
+                    className="w-3.5 h-3.5 text-yellow-400 shrink-0"
                     aria-label="Baris aktif"
                   />
                 )}
-                <span className={isActive ? 'text-sky-700 font-semibold' : 'text-slate-400'}>
+                <span
+                  className={
+                    isActive
+                      ? 'text-yellow-400 font-bold'
+                      : 'text-sky-300/40'
+                  }
+                >
                   {lineNum}
                 </span>
               </span>
@@ -238,10 +249,10 @@ export function CodeViewer({
         <div
           className={`px-4 py-2.5 border-t text-xs flex flex-wrap items-center justify-between gap-2 ${
             conditionBadge.result === true
-              ? 'bg-emerald-50/80 border-emerald-200 text-emerald-900'
+              ? 'bg-emerald-500/15 border-emerald-400/35 text-emerald-200'
               : conditionBadge.result === false
-              ? 'bg-rose-50/80 border-rose-200 text-rose-900'
-              : 'bg-amber-50/80 border-amber-200 text-amber-900'
+              ? 'bg-rose-500/15 border-rose-400/35 text-rose-200'
+              : 'bg-yellow-400/15 border-yellow-400/35 text-yellow-200'
           }`}
         >
           <span className="font-mono font-medium">

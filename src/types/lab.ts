@@ -10,7 +10,13 @@ export type TopicId =
 
 export type TopicCategory = 'percabangan' | 'perulangan';
 
-export type ActiveTab = 'simulator' | 'materi' | 'lkpd' | 'laporan';
+export type ActiveTab =
+  | 'home'
+  | 'materi'
+  | 'simulator'
+  | 'prosedur'
+  | 'lkpd'
+  | 'pengembang';
 
 export type ExecutionPhase =
   | 'init'
@@ -165,6 +171,25 @@ export interface MisconceptionItem {
   simLang?: Language;
 }
 
+export interface CaseScenarioSpec {
+  title: string;
+  context: string;
+  inputsSummary: string;
+  logicRule: string;
+  goal: string;
+}
+
+export interface SyntaxAnatomyItem {
+  part: string;
+  role: string;
+}
+
+export interface WorkedExampleSpec {
+  caption: string;
+  code: Record<Language, string>;
+  output: string;
+}
+
 export interface TopicConfig {
   id: TopicId;
   category: TopicCategory;
@@ -173,8 +198,12 @@ export interface TopicConfig {
   title: string;
   subtitle: string;
   caseTitle: string;
+  caseScenario: CaseScenarioSpec;
   conceptSummary: string;
   analogy: string;
+  syntaxTemplates: Record<Language, string>;
+  syntaxAnatomy: SyntaxAnatomyItem[];
+  workedExample: WorkedExampleSpec;
   syntaxNotes: Record<Language, string>;
   keyPoints: string[];
   presets: ParamPreset[];
@@ -242,6 +271,14 @@ export interface StudentIdentity {
   tanggal: string;
 }
 
+export interface SimulationCodeSnapshot {
+  mode: 'guided' | 'interpreter';
+  language: Language;
+  code: string;
+  output: string[];
+  updatedAt: string;
+}
+
 export interface TopicProgress {
   experimentAnswers: Record<string, string>;
   experimentChecked: Record<string, boolean>;
@@ -254,6 +291,7 @@ export interface TopicProgress {
   quizAnswers: Record<string, string>;
   quizChecked: boolean;
   reflections: Record<string, string>;
+  simulationSnapshot?: SimulationCodeSnapshot;
 }
 
 export type AllLkpdProgress = Record<TopicId, TopicProgress>;

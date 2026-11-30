@@ -1,20 +1,27 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fredoka", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
 @layer base {
-  body {
-    font-family: var(--font-sans);
-    background-color: #f8fafc;
-    color: #0f172a;
+  html {
+    background-color: #020b14;
   }
 
-  h1, h2, h3, .font-display {
+  body {
+    font-family: var(--font-sans);
+    background: linear-gradient(180deg, #07263d 0%, #041829 52%, #020b14 100%);
+    background-attachment: fixed;
+    color: #f8fafc;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
+    letter-spacing: 0.015em;
     text-wrap: balance;
   }
 
@@ -42,23 +49,44 @@
   animation: flowDash 0.8s linear infinite;
 }
 
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 3.6s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-flow-dash {
+  .animate-flow-dash,
+  .animate-float-gentle {
     animation: none;
   }
 }
 
-/* Print layout for LKPD export */
+/* Clean white-paper print styling for LKPD Report */
 @media print {
-  body {
+  html, body {
     background: #ffffff !important;
     color: #0f172a !important;
   }
   .no-print {
     display: none !important;
   }
-  .print-only {
-    display: block !important;
+  .print-paper {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+  .print-paper * {
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+    background-color: transparent !important;
   }
   .print-break-avoid {
     break-inside: avoid;
