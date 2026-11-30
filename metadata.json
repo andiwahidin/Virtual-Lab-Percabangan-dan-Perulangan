@@ -1,0 +1,6 @@
+{
+  "name": "AlurKode Lab — Lab Virtual Percabangan & Perulangan",
+  "description": "Lab virtual interaktif berbasis web untuk memahami percabangan (if, if-else, switch-case) dan perulangan (for, while, do-while) di C, C++, dan Python dengan visualisasi eksekusi kode real-time dan LKPD interaktif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

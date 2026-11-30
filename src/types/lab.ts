@@ -1,0 +1,259 @@
+export type Language = 'c' | 'cpp' | 'python';
+
+export type TopicId =
+  | 'if'
+  | 'if-else'
+  | 'switch-case'
+  | 'for'
+  | 'while'
+  | 'do-while';
+
+export type TopicCategory = 'percabangan' | 'perulangan';
+
+export type ActiveTab = 'simulator' | 'materi' | 'lkpd' | 'laporan';
+
+export type ExecutionPhase =
+  | 'init'
+  | 'condition'
+  | 'body'
+  | 'update'
+  | 'output'
+  | 'jump'
+  | 'end';
+
+export interface VariableSnapshot {
+  name: string;
+  type: Record<Language, string>;
+  value: string;
+  changed: boolean;
+}
+
+export interface TraceRow {
+  stepLabel: string;
+  variables: Record<string, string>;
+  condition: string;
+  result: string;
+  output: string;
+}
+
+export interface ExecutionStep {
+  stepNumber: number;
+  lineNumber: Record<Language, number>;
+  nodeId: string;
+  edgeId?: string;
+  phase: ExecutionPhase;
+  phaseLabel: string;
+  conditionExpr?: string;
+  conditionResult?: boolean | null;
+  variables: VariableSnapshot[];
+  output: string[];
+  iteration?: number;
+  explanation: string;
+  traceRow?: TraceRow;
+}
+
+// --- Real-Time Mini Interpreter Types (C / C++ / Python) ---
+
+export type RuntimeValue = number | string | boolean;
+
+export interface InterpreterVariableState {
+  name: string;
+  type: string;
+  value: string;
+  previousValue?: string;
+  changed: boolean;
+}
+
+export interface InterpreterStep {
+  stepNumber: number;
+  lineNumber: number; // 1-indexed source line
+  codeLine: string;
+  action: string;
+  conditionExpr?: string;
+  conditionResult?: boolean;
+  variables: InterpreterVariableState[];
+  output: string[];
+  explanation: string;
+}
+
+export interface InterpreterResult {
+  success: boolean;
+  error?: {
+    line: number;
+    message: string;
+  };
+  steps: InterpreterStep[];
+  finalVariables: Record<string, RuntimeValue>;
+  output: string[];
+  truncated?: boolean;
+}
+
+// --- Automated Unit Testing Types for Interactive LKPD ---
+
+export interface CodingUnitTestCase {
+  id: string;
+  name: string;
+  description: string;
+  /** Variable overrides injected into the student's code before execution */
+  inputOverrides: Record<string, RuntimeValue>;
+  /** Expected final variable values (optional) */
+  expectedVariables?: Record<string, RuntimeValue>;
+  /** Expected lines or substrings in console output (optional) */
+  expectedOutputContains?: string[];
+  /** Exact expected console output lines (optional) */
+  expectedOutputExact?: string[];
+}
+
+export interface UnitTestOutcome {
+  testId: string;
+  name: string;
+  description: string;
+  passed: boolean;
+  inputsSummary: string;
+  expectedSummary: string;
+  actualSummary: string;
+  errorMessage?: string;
+}
+
+export interface LkpdCodingChallenge {
+  id: string;
+  title: string;
+  problemStatement: string;
+  requirements: string[];
+  starterCode: Record<Language, string>;
+  solutionHint: Record<Language, string>;
+  unitTests: CodingUnitTestCase[];
+}
+
+export interface TopicParams {
+  // if
+  totalBelanja: number;
+  batasDiskon: number;
+  // if-else
+  nilai: number;
+  // switch-case
+  pilihan: number;
+  pakaiBreak: boolean;
+  // for
+  awal: number;
+  batas: number;
+  langkah: number;
+  // while
+  isiAwal: number;
+  kapasitas: number;
+  debit: number;
+  // do-while
+  energiAwal: number;
+  targetEnergi: number;
+  tambahEnergi: number;
+}
+
+export interface ParamPreset {
+  id: string;
+  label: string;
+  description: string;
+  params: Partial<TopicParams>;
+}
+
+export interface MisconceptionItem {
+  id: string;
+  title: string;
+  wrongCode: string;
+  rightCode: string;
+  explanation: string;
+  simParams?: Partial<TopicParams>;
+  simLang?: Language;
+}
+
+export interface TopicConfig {
+  id: TopicId;
+  category: TopicCategory;
+  categoryLabel: string;
+  shortTitle: string;
+  title: string;
+  subtitle: string;
+  caseTitle: string;
+  conceptSummary: string;
+  analogy: string;
+  syntaxNotes: Record<Language, string>;
+  keyPoints: string[];
+  presets: ParamPreset[];
+  misconceptions: MisconceptionItem[];
+  traceColumns: string[];
+}
+
+export interface GuidedExperiment {
+  id: string;
+  title: string;
+  instruction: string;
+  simParams: Partial<TopicParams>;
+  simLang?: Language;
+  question: string;
+  inputType: 'text' | 'number' | 'select';
+  options?: string[];
+  expectedAnswer: string;
+  hint: string;
+}
+
+export interface TraceTableSpec {
+  instruction: string;
+  codeSnippet: Record<Language, string>;
+  columns: string[];
+  rows: {
+    id: string;
+    label: string;
+    givenCells: Record<string, string>;
+    expectedCells: Record<string, string>;
+  }[];
+}
+
+export interface LkpdQuizQuestion {
+  id: string;
+  type: 'mcq' | 'fill';
+  prompt: string;
+  codeSnippet?: Record<Language, string>;
+  options?: string[];
+  correctAnswer: string;
+  acceptableAnswers?: string[];
+  explanation: string;
+}
+
+export interface LkpdTopicData {
+  topicId: TopicId;
+  code: string;
+  title: string;
+  duration: string;
+  learningObjectives: string[];
+  experiments: GuidedExperiment[];
+  traceTable: TraceTableSpec;
+  codingChallenge: LkpdCodingChallenge;
+  quiz: LkpdQuizQuestion[];
+  reflectionPrompts: {
+    id: string;
+    question: string;
+    placeholder: string;
+  }[];
+}
+
+export interface StudentIdentity {
+  nama: string;
+  kelas: string;
+  absen: string;
+  tanggal: string;
+}
+
+export interface TopicProgress {
+  experimentAnswers: Record<string, string>;
+  experimentChecked: Record<string, boolean>;
+  traceCells: Record<string, string>; // key: `${rowId}__${col}`
+  traceChecked: boolean;
+  codingCode: Partial<Record<Language, string>>;
+  codingPassedCount: number;
+  codingTotalTests: number;
+  codingChecked: boolean;
+  quizAnswers: Record<string, string>;
+  quizChecked: boolean;
+  reflections: Record<string, string>;
+}
+
+export type AllLkpdProgress = Record<TopicId, TopicProgress>;
