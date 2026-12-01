@@ -9,37 +9,37 @@ const STEPS = [
   {
     num: 1,
     title: 'Pelajari Konsep, Operator & Struktur Penulisan 3 Bahasa',
-    body: 'Buka menu Teori / Materi untuk memahami tabel operator perbandingan & logika serta format penulisan baku percabangan dan perulangan pada bahasa C, C++, dan Python (kurung kurawal vs indentasi, else if vs elif, serta switch-case vs match-case).',
+    body: 'Buka menu Teori / Materi untuk memahami operator perbandingan & logika serta aturan baku penulisan percabangan dan perulangan pada bahasa C, C++, dan Python (kurung kurawal & titik koma vs titik dua & indentasi, else if vs elif, serta switch-case vs match-case).',
   },
   {
     num: 2,
-    title: 'Pahami Kasus Simulasi Percabangan (if & if-else)',
-    body: 'Masuk ke menu Simulasi / Lab. Baca Kartu Kasus Simulasi pada topik if (Diskon Belanja Kasir), lalu geser parameter belanja di atas dan di bawah batas diskon untuk mengamati jalur YA/TIDAK pada diagram alir. Lanjutkan ke if-else (Predikat Nilai Ujian) untuk menguji nilai predikat A, B, C, dan D.',
+    title: 'Amati Alur Logika di Tab Referensi Diagram Alir (Opsional)',
+    body: 'Masuk ke menu Simulasi / Lab lalu pilih 1 dari 6 topik. Bila perlu melihat ilustrasi visual sebelum menulis kode, buka tab pendukung Referensi Diagram Alir untuk mengamati alur keputusan YA/TIDAK dan siklus iterasi secara interaktif.',
   },
   {
     num: 3,
-    title: 'Buktikan Efek Fall-Through pada switch-case',
-    body: 'Pilih topik switch-case (Menu Kantin Digital) pada bahasa C atau C++. Nonaktifkan perintah break (mode Tanpa break), jalankan langkah demi langkah, dan amati bagaimana eksekusi jatuh ke case di bawahnya. Bandingkan dengan match-case di Python.',
+    title: 'Tahap 1 — Lengkapi Kode (Terbimbing) & Compile Ketat',
+    body: 'Pada tab utama Studio Coding & Troubleshooting, selesaikan kerangka kode bertanda TODO. Tekan Compile & Jalankan (menggunakan Pyodide CPython WASM asli untuk Python dan Strict Compiler untuk C/C++) lalu klik Cek Uji Kasus hingga 100% lulus.',
   },
   {
     num: 4,
-    title: 'Telusuri Siklus Perulangan Terhitung (for)',
-    body: 'Pilih topik for (Akumulasi Deret Bilangan), atur nilai awal, batas akhir, dan langkah (step). Klik Putar Otomatis atau Maju untuk mengamati siklus Inisialisasi → Cek Kondisi → Badan Loop → Update Pencacah, sambil memantau Memori Variabel dan Tabel Trace.',
+    title: 'Tahap 2 — Troubleshooting Bug (Compile Error & Logic Error)',
+    body: 'Latih kemandirian debugging melalui 3 misi bug nyata pada setiap topik: baca pesan error kompilasi asli beserta nomor baris & Tips Troubleshooting (lupa ";", kurung tidak tutup, variabel belum dideklarasi, salah indentasi) serta perbaiki bug logika (fall-through, off-by-one, infinite loop).',
   },
   {
     num: 5,
-    title: 'Bandingkan Pre-Test (while) dan Post-Test (do-while)',
-    body: 'Uji skenario saat kondisi awal sudah bernilai Salah pada topik while (Tangki Air — 0 iterasi) dan do-while (Pengisian Energi — tetap berjalan minimal 1 sesi). Amati perbedaan posisi belah ketupat kondisi pada diagram alir keduanya.',
+    title: 'Tahap 3 — Coding Mandiri Dari Nol',
+    body: 'Buka Tahap 3 dengan editor kosong/minimal, lalu bangun program percabangan atau perulangan dari awal sesuai spesifikasi kasus. Verifikasi program buatan Anda dengan tombol Cek Uji Kasus hingga tuntas.',
   },
   {
     num: 6,
-    title: 'Uji Kode Buatan Sendiri di Interpreter Kode Bebas',
-    body: 'Aktifkan tab Interpreter Kode Bebas di menu Simulasi / Lab. Tulis atau modifikasi kode C, C++, atau Python Anda sendiri, lalu jalankan langkah demi langkah untuk melihat sorotan baris aktif dan tabel perubahan nilai variabel secara real-time.',
+    title: 'Telusuri Eksekusi Kode Sendiri dengan Step Debugger',
+    body: 'Begitu kode lolos kompilasi tanpa error, gunakan panel Debugger Langkah-demi-Langkah untuk memantau baris aktif dari kode buatan Anda sendiri dan perubahan nilai setiap variabel di Tabel Memori secara real-time.',
   },
   {
     num: 7,
     title: 'Selesaikan 6 LKPD Interaktif & Unduh Laporan PDF',
-    body: 'Buka menu LKPD untuk setiap topik. Lengkapi Identitas Peserta Didik, selesaikan Eksperimen Terbimbing, Tabel Trace, Tantangan Pemrograman dengan tombol Cek Jawaban (uji unit otomatis), Kuis, dan Refleksi. Klik Unduh PDF Topik Ini atau Unduh PDF Semua Topik untuk menyimpan file PDF otomatis.',
+    body: 'Buka menu LKPD untuk setiap topik. Kode hasil praktikum Anda di Studio Simulasi otomatis tampil di LKPD. Lengkapi Identitas, Eksperimen, Tabel Trace, Tantangan Pemrograman, Kuis, dan Refleksi, lalu klik Unduh PDF Topik Ini atau Unduh PDF Semua Topik.',
   },
 ];
 

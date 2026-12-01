@@ -94,6 +94,74 @@ export interface InterpreterResult {
   truncated?: boolean;
 }
 
+// --- Strict Compiler & Troubleshooting Diagnostics ---
+
+export type CompileSeverity = 'error' | 'warning';
+
+export type CompilerEngineId =
+  | 'pyodide-wasm'
+  | 'strict-c'
+  | 'strict-cpp'
+  | 'strict-python-local';
+
+export interface CompileDiagnostic {
+  severity: CompileSeverity;
+  line: number;
+  column?: number;
+  codeLine: string;
+  message: string;
+  troubleshootingTip: string;
+}
+
+export interface StrictCompileResult {
+  success: boolean;
+  engine: CompilerEngineId;
+  engineLabel: string;
+  diagnostics: CompileDiagnostic[];
+  steps: InterpreterStep[];
+  finalVariables: Record<string, RuntimeValue>;
+  output: string[];
+  truncated?: boolean;
+  durationMs: number;
+}
+
+export type SimulationStage = 'fill-in' | 'debug' | 'independent';
+
+export interface StudioFillInSpec {
+  title: string;
+  scenario: string;
+  instructions: string[];
+  hint: Record<Language, string>;
+  starterCode: Record<Language, string>;
+  unitTests: CodingUnitTestCase[];
+}
+
+export interface DebugCaseSpec {
+  id: string;
+  title: string;
+  bugCategory: 'compile' | 'logic';
+  symptom: string;
+  hint: Record<Language, string>;
+  buggyCode: Record<Language, string>;
+  unitTests: CodingUnitTestCase[];
+}
+
+export interface StudioIndependentSpec {
+  title: string;
+  scenario: string;
+  requirements: string[];
+  hint: Record<Language, string>;
+  minimalCode: Record<Language, string>;
+  unitTests: CodingUnitTestCase[];
+}
+
+export interface TopicStudioSpec {
+  topicId: TopicId;
+  fillIn: StudioFillInSpec;
+  debugCases: DebugCaseSpec[];
+  independent: StudioIndependentSpec;
+}
+
 // --- Automated Unit Testing Types for Interactive LKPD ---
 
 export interface CodingUnitTestCase {

@@ -71,7 +71,7 @@ export function TopicStrip({
   return (
     <nav
       aria-label="Pilih topik percabangan dan perulangan"
-      className="bg-[#051626]/85 border border-sky-400/25 rounded-2xl p-3 overflow-x-auto"
+      className="w-full max-w-full bg-[#051626]/85 border border-sky-400/25 rounded-2xl p-3 overflow-x-auto"
     >
       <div className="flex items-start sm:items-center gap-4 sm:gap-6 min-w-max">
         {renderGroup('Percabangan:', branching, 'text-yellow-400')}

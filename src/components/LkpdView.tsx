@@ -251,7 +251,7 @@ export function LkpdView({
 
       {/* Student Identity & Learning Objectives */}
       <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div className="lg:col-span-7 bg-[#071e34]/90 border border-sky-400/25 rounded-2xl p-5 space-y-4">
+        <div className="lg:col-span-7 min-w-0 bg-[#071e34]/90 border border-sky-400/25 rounded-2xl p-5 space-y-4">
           <h2 className="font-display text-base font-bold text-yellow-400">
             Identitas Peserta Didik
           </h2>
@@ -302,7 +302,7 @@ export function LkpdView({
           </div>
         </div>
 
-        <div className="lg:col-span-5 bg-[#071e34]/90 border border-sky-400/25 rounded-2xl p-5 space-y-3">
+        <div className="lg:col-span-5 min-w-0 bg-[#071e34]/90 border border-sky-400/25 rounded-2xl p-5 space-y-3">
           <h2 className="font-display text-base font-bold text-yellow-400">
             Tujuan Pembelajaran
           </h2>
@@ -372,7 +372,7 @@ export function LkpdView({
         </div>
 
         <div className="p-5 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-          <div className="lg:col-span-8 bg-[#041322] border border-sky-400/25 rounded-xl overflow-hidden flex flex-col">
+          <div className="lg:col-span-8 min-w-0 bg-[#041322] border border-sky-400/25 rounded-xl overflow-hidden flex flex-col">
             <div className="px-3.5 py-2 bg-[#051626] border-b border-sky-400/15 text-[11px] font-semibold text-sky-200 flex items-center justify-between">
               <span>Kode Sumber Simulasi</span>
               <span className="font-mono tabular-nums text-sky-300/75">
@@ -393,7 +393,7 @@ export function LkpdView({
             </div>
           </div>
 
-          <div className="lg:col-span-4 bg-[#030d18] border border-sky-400/25 rounded-xl overflow-hidden flex flex-col">
+          <div className="lg:col-span-4 min-w-0 bg-[#030d18] border border-sky-400/25 rounded-xl overflow-hidden flex flex-col">
             <div className="px-3.5 py-2 bg-[#051626] border-b border-sky-400/15 text-[11px] font-semibold text-sky-200 flex items-center gap-1.5">
               <Terminal className="w-3.5 h-3.5 text-yellow-400" aria-hidden="true" />
               <span>Output Eksekusi Simulasi</span>

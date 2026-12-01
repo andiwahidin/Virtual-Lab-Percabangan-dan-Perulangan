@@ -75,7 +75,7 @@ export function HomeMenuView({ onNavigate }: HomeMenuViewProps) {
                 Simulasi / Lab
               </div>
               <div className="text-xs text-sky-200/75 leading-snug">
-                Kasus Nyata, Flowchart &amp; Interpreter
+                Compiler Ketat, Troubleshooting &amp; Flowchart
               </div>
             </div>
           </button>

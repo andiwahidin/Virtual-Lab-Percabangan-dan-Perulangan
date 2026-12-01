@@ -40,7 +40,7 @@ export default function App() {
   const [activeTopic, setActiveTopic] = useState<TopicId>('if');
   const [language, setLanguage] = useState<Language>('cpp');
   const [params, setParams] = useState<TopicParams>({ ...DEFAULT_PARAMS });
-  const [simulatorMode, setSimulatorMode] = useState<'guided' | 'interpreter'>('guided');
+  const [simulatorMode, setSimulatorMode] = useState<'guided' | 'interpreter'>('interpreter');
   const [injectedCustomCode, setInjectedCustomCode] = useState<string | null>(null);
 
   const [identity, setIdentity] = useState<StudentIdentity>(() =>
@@ -171,7 +171,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen flex flex-col text-slate-50">
+    <div className="relative min-h-screen flex flex-col text-slate-50 overflow-x-clip max-w-full">
       <BackgroundCanvas />
 
       {stage === 'splash' && (
@@ -183,9 +183,9 @@ export default function App() {
       )}
 
       {stage === 'lab' && (
-        <div className="relative z-10 min-h-screen flex flex-col">
+        <div className="relative z-10 min-h-screen flex flex-col w-full max-w-full overflow-x-clip">
           {/* No TopBar — Pure Menu Utama navigation with unified per-page header */}
-          <main className="flex-1 max-w-[1360px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <main className="flex-1 max-w-[1360px] w-full min-w-0 mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-8">
             {activeTab === 'home' && <HomeMenuView onNavigate={navigateTo} />}
 
             {activeTab === 'materi' && (
@@ -209,7 +209,6 @@ export default function App() {
                 onChangeSimulatorMode={setSimulatorMode}
                 injectedCustomCode={injectedCustomCode}
                 onClearInjectedCode={handleClearInjectedCode}
-                savedSnapshot={progress[activeTopic].simulationSnapshot}
                 onSaveSimulationSnapshot={handleSaveSimulationSnapshot}
                 onGoToLkpd={() => navigateTo('lkpd')}
                 onGoHome={() => navigateTo('home')}

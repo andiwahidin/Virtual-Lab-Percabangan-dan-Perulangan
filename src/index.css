@@ -9,6 +9,7 @@
 @layer base {
   html {
     background-color: #020b14;
+    overflow-x: clip;
   }
 
   body {
@@ -17,6 +18,7 @@
     background-attachment: fixed;
     color: #f8fafc;
     min-height: 100vh;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4, .font-display {

@@ -21,8 +21,8 @@ import {
   TopicParams,
 } from '../types/lab';
 import { CodeViewer } from './CodeViewer';
+import { CodingStudio } from './CodingStudio';
 import { FlowchartCanvas } from './FlowchartCanvas';
-import { InterpreterSandbox } from './InterpreterSandbox';
 import { TopicStrip } from './TopicStrip';
 
 interface SimulatorViewProps {
@@ -37,7 +37,6 @@ interface SimulatorViewProps {
   onChangeSimulatorMode: (mode: 'guided' | 'interpreter') => void;
   injectedCustomCode?: string | null;
   onClearInjectedCode?: () => void;
-  savedSnapshot?: SimulationCodeSnapshot;
   onSaveSimulationSnapshot: (snapshot: SimulationCodeSnapshot) => void;
   onGoToLkpd: () => void;
   onGoHome: () => void;
@@ -61,7 +60,6 @@ export function SimulatorView({
   onChangeSimulatorMode,
   injectedCustomCode,
   onClearInjectedCode,
-  savedSnapshot,
   onSaveSimulationSnapshot,
   onGoToLkpd,
   onGoHome,
@@ -132,7 +130,7 @@ export function SimulatorView({
       <div className="pb-5 border-b border-sky-400/25 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <div className="text-xs font-semibold text-sky-300 mb-1">
-            Simulasi &amp; Lab Eksekusi · Informatika SMA Kelas X (Fase E)
+            Studio Simulasi, Compiler Ketat &amp; Troubleshooting · Informatika SMA Kelas X (Fase E)
           </div>
           <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white">
             {topic.title}
@@ -156,53 +154,53 @@ export function SimulatorView({
       <TopicStrip activeTopic={topicId} onSelectTopic={onSelectTopic} />
 
       {/* Mode Switcher + Language Switcher Toolbar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 w-full max-w-full">
         <div
           role="tablist"
           aria-label="Mode Simulasi"
-          className="inline-flex items-center p-1 bg-[#051626] rounded-xl border border-sky-400/25 w-full sm:w-auto"
+          className="grid grid-cols-2 sm:inline-flex sm:items-center gap-1 p-1 bg-[#051626] rounded-xl border border-sky-400/25 w-full md:w-auto max-w-full"
         >
-          <button
-            type="button"
-            role="tab"
-            aria-selected={simulatorMode === 'guided'}
-            onClick={() => onChangeSimulatorMode('guided')}
-            className={`flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
-              simulatorMode === 'guided'
-                ? 'bg-sky-400/20 text-yellow-300 border border-sky-400/40'
-                : 'text-sky-200/80 hover:text-white'
-            }`}
-          >
-            <GitBranch className="w-4 h-4" aria-hidden="true" />
-            <span>Simulasi Kasus &amp; Flowchart</span>
-          </button>
           <button
             type="button"
             role="tab"
             aria-selected={simulatorMode === 'interpreter'}
             onClick={() => onChangeSimulatorMode('interpreter')}
-            className={`flex-1 sm:flex-initial min-h-[44px] inline-flex items-center justify-center gap-2 px-4 py-2 text-xs sm:text-sm font-semibold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+            className={`min-h-[44px] min-w-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 text-[11px] sm:text-sm font-semibold leading-tight text-center rounded-lg transition-colors whitespace-normal sm:whitespace-nowrap cursor-pointer ${
               simulatorMode === 'interpreter'
                 ? 'bg-sky-400/20 text-yellow-300 border border-sky-400/40'
                 : 'text-sky-200/80 hover:text-white'
             }`}
           >
-            <FileCode2 className="w-4 h-4" aria-hidden="true" />
-            <span>Interpreter Kode Bebas</span>
+            <FileCode2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Studio Coding &amp; Troubleshooting</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={simulatorMode === 'guided'}
+            onClick={() => onChangeSimulatorMode('guided')}
+            className={`min-h-[44px] min-w-0 inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-4 py-2 text-[11px] sm:text-sm font-semibold leading-tight text-center rounded-lg transition-colors whitespace-normal sm:whitespace-nowrap cursor-pointer ${
+              simulatorMode === 'guided'
+                ? 'bg-sky-400/20 text-yellow-300 border border-sky-400/40'
+                : 'text-sky-200/80 hover:text-white'
+            }`}
+          >
+            <GitBranch className="w-4 h-4 shrink-0" aria-hidden="true" />
+            <span>Referensi Diagram Alir</span>
           </button>
         </div>
 
         <div
           role="group"
           aria-label="Pilih Bahasa Pemrograman"
-          className="inline-flex items-center p-1 bg-[#051626] rounded-xl border border-sky-400/25 w-full sm:w-auto"
+          className="grid grid-cols-3 sm:inline-flex sm:items-center gap-1 p-1 bg-[#051626] rounded-xl border border-sky-400/25 w-full md:w-auto max-w-full"
         >
           {LANGUAGES.map((lang) => (
             <button
               key={lang.id}
               type="button"
               onClick={() => onSelectLanguage(lang.id)}
-              className={`flex-1 sm:flex-initial min-h-[44px] px-4 py-2 text-xs sm:text-sm font-bold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-[44px] px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold rounded-lg transition-colors whitespace-nowrap cursor-pointer ${
                 language === lang.id
                   ? 'bg-yellow-400 text-slate-950'
                   : 'text-sky-200/80 hover:text-white'
@@ -215,28 +213,14 @@ export function SimulatorView({
       </div>
 
       {simulatorMode === 'interpreter' ? (
-        <div className="space-y-4">
-          <div className="bg-[#071e34]/92 border border-sky-400/30 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div className="space-y-1">
-              <div className="text-xs font-bold text-yellow-400">
-                Mode Interpreter Kode Bebas ({language === 'cpp' ? 'C++' : language === 'c' ? 'C' : 'Python'})
-              </div>
-              <p className="text-xs sm:text-sm text-sky-100/85 leading-relaxed">
-                Tulis atau modifikasi kode percabangan dan perulangan Anda sendiri, lalu jalankan langkah demi langkah untuk melihat sorotan baris aktif serta tabel perubahan nilai variabel secara real-time.
-              </p>
-            </div>
-          </div>
-
-          <InterpreterSandbox
-            topicId={topicId}
-            language={language}
-            params={params}
-            initialCustomCode={injectedCustomCode}
-            onClearInitialCode={onClearInjectedCode}
-            savedSnapshot={savedSnapshot}
-            onCodeStateChange={onSaveSimulationSnapshot}
-          />
-        </div>
+        <CodingStudio
+          topicId={topicId}
+          language={language}
+          initialCustomCode={injectedCustomCode}
+          onClearInitialCode={onClearInjectedCode}
+          onCodeStateChange={onSaveSimulationSnapshot}
+          onGoToLkpd={onGoToLkpd}
+        />
       ) : (
         <div className="space-y-5">
           {/* Prominent Simulation Case Card (Kartu Kasus Simulasi) */}
@@ -311,7 +295,7 @@ export function SimulatorView({
                   type="button"
                   onClick={() => onChangeParams(preset.params)}
                   title={preset.description}
-                  className="min-h-[40px] px-3.5 py-2 text-xs font-medium text-sky-100 bg-[#0c2d4d] hover:bg-sky-400/25 hover:text-yellow-300 border border-sky-400/30 hover:border-yellow-400/60 rounded-xl transition-colors whitespace-nowrap cursor-pointer"
+                  className="min-h-[40px] px-3.5 py-2 text-xs font-medium text-left text-sky-100 bg-[#0c2d4d] hover:bg-sky-400/25 hover:text-yellow-300 border border-sky-400/30 hover:border-yellow-400/60 rounded-xl transition-colors whitespace-normal sm:whitespace-nowrap cursor-pointer"
                 >
                   {preset.label}
                 </button>
@@ -653,7 +637,7 @@ export function SimulatorView({
 
           {/* Main 2-Column Visual Stage: Code Viewer + SVG Flowchart */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
-            <div className="lg:col-span-6 flex flex-col">
+            <div className="lg:col-span-6 min-w-0 flex flex-col">
               <CodeViewer
                 lines={codeLines}
                 activeLine={currentStep.lineNumber[language]}
@@ -675,7 +659,7 @@ export function SimulatorView({
               </p>
             </div>
 
-            <div className="lg:col-span-6 flex flex-col">
+            <div className="lg:col-span-6 min-w-0 flex flex-col">
               <FlowchartCanvas
                 topicId={topicId}
                 params={params}
@@ -686,7 +670,7 @@ export function SimulatorView({
 
           {/* Bottom Split: Variable Memory Table + Console Output */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-            <div className="lg:col-span-5 bg-[#071e34]/90 border border-sky-400/25 rounded-2xl overflow-hidden">
+            <div className="lg:col-span-5 min-w-0 bg-[#071e34]/90 border border-sky-400/25 rounded-2xl overflow-hidden">
               <div className="px-4 py-3 border-b border-sky-400/20 bg-[#08223a] flex items-center justify-between">
                 <h3 className="text-xs font-semibold text-white">
                   Memori Variabel (Real-Time)
@@ -740,7 +724,7 @@ export function SimulatorView({
               </div>
             </div>
 
-            <div className="lg:col-span-7 bg-[#030d18] text-slate-100 rounded-2xl overflow-hidden border border-sky-400/25 flex flex-col">
+            <div className="lg:col-span-7 min-w-0 bg-[#030d18] text-slate-100 rounded-2xl overflow-hidden border border-sky-400/25 flex flex-col">
               <div className="px-4 py-3 border-b border-sky-400/20 bg-[#08223a] flex items-center justify-between text-xs text-sky-200">
                 <div className="flex items-center gap-2">
                   <Terminal className="w-3.5 h-3.5 text-yellow-400" aria-hidden="true" />

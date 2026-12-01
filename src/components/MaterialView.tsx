@@ -602,7 +602,7 @@ function TopicTheoryCard({
       <div className="p-5 sm:p-6 space-y-6">
         {/* Concept & Analogy */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div className="lg:col-span-7 space-y-2">
+          <div className="lg:col-span-7 min-w-0 space-y-2">
             <h3 className="text-xs font-bold tracking-wide text-sky-300">
               Pengertian &amp; Cara Kerja
             </h3>
@@ -610,7 +610,7 @@ function TopicTheoryCard({
               {topic.conceptSummary}
             </p>
           </div>
-          <div className="lg:col-span-5 bg-[#051626] border border-sky-400/20 rounded-xl p-4 space-y-1.5">
+          <div className="lg:col-span-5 min-w-0 bg-[#051626] border border-sky-400/20 rounded-xl p-4 space-y-1.5">
             <div className="text-xs font-bold text-yellow-400">
               Analogi Sehari-hari
             </div>

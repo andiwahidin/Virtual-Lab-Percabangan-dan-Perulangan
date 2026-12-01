@@ -48,7 +48,10 @@ function tokenizeExpr(input: string): ExprToken[] {
           i++;
         }
       }
-      if (i < input.length && input[i] === quote) i++;
+      if (i >= input.length || input[i] !== quote) {
+        throw new Error(`Tanda kutip ${quote} tidak ditutup pada ekspresi.`);
+      }
+      i++;
       tokens.push({ kind: 'str', value: str });
       continue;
     }
@@ -288,7 +291,14 @@ export function evaluateExpression(
     throw new Error(`Token tidak terduga dalam ekspresi: ${JSON.stringify(tok)}`);
   }
 
-  return parseOr();
+  const result = parseOr();
+  if (pos < tokens.length) {
+    const extra = tokens[pos];
+    throw new Error(
+      `Token tidak terduga "${'value' in extra ? String(extra.value) : ''}" di dalam ekspresi.`
+    );
+  }
+  return result;
 }
 
 // ============================================================================
@@ -628,12 +638,89 @@ interface CLine {
   raw: string;
 }
 
+function stripCBlockComments(source: string): string[] {
+  let out = '';
+  let i = 0;
+  let inSingle = false;
+  let inDouble = false;
+  let inBlock = false;
+  let inLine = false;
+
+  while (i < source.length) {
+    const ch = source[i];
+    const next = source[i + 1];
+
+    if (inBlock) {
+      if (ch === '*' && next === '/') {
+        inBlock = false;
+        i += 2;
+      } else {
+        if (ch === '\n') out += '\n';
+        i++;
+      }
+      continue;
+    }
+
+    if (inLine) {
+      if (ch === '\n') {
+        inLine = false;
+        out += '\n';
+      }
+      i++;
+      continue;
+    }
+
+    if (inSingle) {
+      out += ch;
+      if (ch === '\\' && next !== undefined) {
+        out += next;
+        i += 2;
+        continue;
+      }
+      if (ch === "'") inSingle = false;
+      i++;
+      continue;
+    }
+
+    if (inDouble) {
+      out += ch;
+      if (ch === '\\' && next !== undefined) {
+        out += next;
+        i += 2;
+        continue;
+      }
+      if (ch === '"') inDouble = false;
+      i++;
+      continue;
+    }
+
+    if (ch === '/' && next === '*') {
+      inBlock = true;
+      i += 2;
+      continue;
+    }
+    if (ch === '/' && next === '/') {
+      inLine = true;
+      i += 2;
+      continue;
+    }
+    if (ch === "'") inSingle = true;
+    else if (ch === '"') inDouble = true;
+
+    out += ch;
+    i++;
+  }
+
+  return out.split('\n');
+}
+
 function parseCpp(source: string, lang: Language): Stmt[] {
   const rawLines = source.split('\n');
+  const commentStrippedLines = stripCBlockComments(source);
   const lines: CLine[] = [];
 
-  for (let i = 0; i < rawLines.length; i++) {
-    const stripped = stripInlineComment(rawLines[i], lang).trim();
+  for (let i = 0; i < commentStrippedLines.length; i++) {
+    const stripped = commentStrippedLines[i].trim();
     if (!stripped) continue;
     // Skip preprocessor & namespace boilerplate
     if (
